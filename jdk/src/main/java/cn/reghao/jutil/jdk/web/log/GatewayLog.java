@@ -1,6 +1,7 @@
 package cn.reghao.jutil.jdk.web.log;
 
 import java.io.Serializable;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -17,6 +18,7 @@ public class GatewayLog implements Serializable {
     private String targetService;
     private String requestUrl;
     private String requestMethod;
+    private String methodUrl;
     private Map<String, String> requestHeaders;
     private String requestBody;
     private long requestBytes;
@@ -51,7 +53,7 @@ public class GatewayLog implements Serializable {
         this.targetRoute = "";
         this.targetService = "";
         this.requestUrl = requestUrl;
-        this.requestMethod = requestMethod;
+        this.requestMethod = requestMethod.toLowerCase(Locale.ROOT);
         this.requestHeaders = requestHeaders;
         this.requestBody = "";
         this.remoteAddr = remoteAddr;
@@ -104,11 +106,19 @@ public class GatewayLog implements Serializable {
     }
 
     public void setRequestMethod(String requestMethod) {
-        this.requestMethod = requestMethod;
+        this.requestMethod = requestMethod.toLowerCase();
     }
 
     public String getRequestMethod() {
         return requestMethod;
+    }
+
+    public void setMethodUrl(String methodUrl) {
+        this.methodUrl = methodUrl;
+    }
+
+    public String getMethodUrl() {
+        return methodUrl;
     }
 
     public void setRequestHeaders(Map<String, String> requestHeaders) {
